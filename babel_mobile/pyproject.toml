@@ -1,0 +1,7 @@
+[project]
+name = "babelconverter"
+version = "1.0.0"
+dependencies = [
+    "flet",
+    "pillow",
+]
