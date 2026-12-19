@@ -1,1 +1,58 @@
 # GlyphShift
+
+**GlyphShift** is a cross-platform encoding, encryption, and steganography toolkit available as both a **Windows/Desktop app (Tkinter)** and a **Mobile/Android app (Flet)**. It encodes text or binary files into custom Unicode alphabets, hides payloads invisibly inside decoy messages, and embeds encrypted data inside PNG images.
+
+---
+
+## Core Features (Desktop & Mobile)
+
+- **50+ Built-in Unicode Presets:** Encode data into dozens of custom bases across 6 categories:
+  - **Invisible & Zero-Width:** Variation Selectors (`Base-256` & `Base-16`), Unicode Tags (`Base-95`), Zero-Width joiners, and Stealth Whitespace.
+  - **Ultra-Dense & Braille:** CJK Giga-Dense (`Base-16384`), Hangul (`Base-8192`), Yi Syllables (`Base-1024`), and Binary/Unicode Braille (`Base-256`).
+  - **Ancient & Historic Scripts:** Egyptian Hieroglyphs, Cuneiform, Linear B, Elder Futhark Runes, Ogham, Gothic, and Phoenician.
+  - **Phonetic & World Scripts:** IPA Extensions, Shavian, Devanagari, and N'Ko.
+  - **Standard & Numerals:** Base85, Base64, Unicode Roman Numerals, Hex, Binary, plus Multi-Letter Roman Numerals (`Base-4000` on Desktop).
+  - **Symbols, Games & Misc:** Emojis, Playing Cards, Mahjong Tiles, Chess pieces, I Ching Hexagrams, Moon Phases, and DNA nucleotides (`ACGT`).
+- **Invisible Decoy Text Wrapping (`🎭`):** Automatically converts payloads into invisible Unicode characters and hides them seamlessly inside ordinary cover messages.
+- **PNG Image Steganography (`🖼️ Hide PNG` / `🔍 Read PNG`):** Embeds text or files inside the least-significant bits (LSB) of RGB pixels in lossless PNG images—and extracts them back with automatic file-type detection.
+- **Optional Zlib Compression & Password Encryption:**
+  - **Compression:** Shrinks payloads with `zlib` before encoding whenever it reduces byte size.
+  - **Encryption:** Protects data using PBKDF2-HMAC-SHA256 (`100,000` iterations) with a SHA-256 counter-mode stream cipher and MAC integrity check.
+- **Cross-Platform Compatibility:** Payloads, decoy messages, and steganography PNGs created on Desktop can be decrypted and decoded on Mobile (and vice versa).
+
+---
+
+## Desktop vs. Mobile Versions
+
+| Feature | Desktop App (`Tkinter`) | Mobile App (`Flet`) |
+| :--- | :--- | :--- |
+| **UI Framework** | Native Tkinter Dark UI | Material Dark UI via Flet (Android / iOS / Desktop) |
+| **Preset Selection** | Searchable 2-column popup with live hover glyph previews | Category filter + Preset dropdown |
+| **Custom Alphabets** | Edit any custom character set directly in the toolbar | Built-in preset library |
+| **File Handling** | Native Windows Drag & Drop + File Dialogs | Async Android/Mobile File Picker & Save Service |
+| **Stego PNG Export** | Saves directly to disk | Streams in-memory PNG bytes to mobile storage |
+
+---
+
+## Installation & Usage
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com
+cd GlyphShift
+```
+
+### 2. Run the Desktop Version
+Requires **Python 3.10+**, **Tkinter**, and **Pillow**:
+```bash
+pip install pillow
+python main.py
+```
+
+### 3. Run the Mobile Version
+Requires **Python 3.10+**, **Flet**, and **Pillow**:
+```bash
+pip install flet pillow
+flet run mobile.py
+```
+*(Replace `main.py` and `mobile.py` with your actual script filenames. To package for Android, run `flet build apk`.)*
