@@ -12,6 +12,8 @@ GlyphShift/
 │   ├── icon.ico
 │   └── main.py          # Tkinter Desktop application
 ├── GlyphShift_mobile/
+│   ├── assets/
+│   │   └── icon.png     # App launcher icon for Flet mobile builds (512x512+ PNG)
 │   ├── icon.ico
 │   ├── main.py          # Flet Mobile / Android application
 │   └── pyproject.toml   # Flet project & build configuration
@@ -88,9 +90,12 @@ pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --add-data "icon.ic
 The compiled executable will appear in `GlyphShift_desktop/dist/GlyphShift.exe`.
 
 ### Build Android `.apk` (Mobile)
-Use Flet's built-in build tool inside `GlyphShift_mobile` (uses your `pyproject.toml` configuration):
+Flet automatically generates Android launcher and adaptive icons from `GlyphShift_mobile/assets/icon.png` (must be a square `.png`, not `.ico`):
+
 ```bash
 cd GlyphShift_mobile
-flet build apk
+flet build apk --project GlyphShift --product "GlyphShift" --android-adaptive-icon-background "#18181b" --splash-color "#18181b" --splash-dark-color "#18181b"
 ```
+*(Optional: If packaging Flet as a Windows desktop `.exe` instead, use `flet pack main.py --icon icon.ico`.)*
+
 The signed/release APK will be generated in `GlyphShift_mobile/build/apk/`.
