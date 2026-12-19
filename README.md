@@ -73,4 +73,24 @@ cd GlyphShift_mobile
 pip install flet pillow
 flet run
 ```
-*(To build an Android APK from `GlyphShift_mobile`, run `flet build apk`.)*
+
+---
+
+## Building Executables & Packages
+
+### Build Windows `.exe` (Desktop)
+Use **PyInstaller** inside `GlyphShift_desktop` to bundle the app and `icon.ico` into a standalone single-file executable:
+```bash
+cd GlyphShift_desktop
+pip install pyinstaller pillow
+pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --add-data "icon.ico;." --name GlyphShift main.py
+```
+The compiled executable will appear in `GlyphShift_desktop/dist/GlyphShift.exe`.
+
+### Build Android `.apk` (Mobile)
+Use Flet's built-in build tool inside `GlyphShift_mobile` (uses your `pyproject.toml` configuration):
+```bash
+cd GlyphShift_mobile
+flet build apk
+```
+The signed/release APK will be generated in `GlyphShift_mobile/build/apk/`.
