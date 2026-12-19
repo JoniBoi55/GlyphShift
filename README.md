@@ -4,6 +4,22 @@
 
 ---
 
+## Project Structure
+
+```text
+GlyphShift/
+├── GlyphShift_desktop/
+│   ├── icon.ico
+│   └── main.py          # Tkinter Desktop application
+├── GlyphShift_mobile/
+│   ├── icon.ico
+│   ├── main.py          # Flet Mobile / Android application
+│   └── pyproject.toml   # Flet project & build configuration
+└── README.md
+```
+
+---
+
 ## Core Features (Desktop & Mobile)
 
 - **50+ Built-in Unicode Presets:** Encode data into dozens of custom bases across 6 categories:
@@ -24,7 +40,7 @@
 
 ## Desktop vs. Mobile Versions
 
-| Feature | Desktop App (`Tkinter`) | Mobile App (`Flet`) |
+| Feature | Desktop App (`GlyphShift_desktop`) | Mobile App (`GlyphShift_mobile`) |
 | :--- | :--- | :--- |
 | **UI Framework** | Native Tkinter Dark UI | Material Dark UI via Flet (Android / iOS / Desktop) |
 | **Preset Selection** | Searchable 2-column popup with live hover glyph previews | Category filter + Preset dropdown |
@@ -45,6 +61,7 @@ cd GlyphShift
 ### 2. Run the Desktop Version
 Requires **Python 3.10+**, **Tkinter**, and **Pillow**:
 ```bash
+cd GlyphShift_desktop
 pip install pillow
 python main.py
 ```
@@ -52,7 +69,8 @@ python main.py
 ### 3. Run the Mobile Version
 Requires **Python 3.10+**, **Flet**, and **Pillow**:
 ```bash
+cd GlyphShift_mobile
 pip install flet pillow
-flet run mobile.py
+flet run
 ```
-*(Replace `main.py` and `mobile.py` with your actual script filenames. To package for Android, run `flet build apk`.)*
+*(To build an Android APK from `GlyphShift_mobile`, run `flet build apk`.)*
